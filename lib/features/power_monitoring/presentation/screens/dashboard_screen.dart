@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../domain/entities/appliance.dart';
+import '../../../demo/presentation/widgets/demo_banner.dart';
 import '../controllers/power_dashboard_controller.dart';
 import '../widgets/circular_gauge.dart';
 import '../widgets/appliance_card.dart';
@@ -28,6 +29,9 @@ class DashboardScreen extends ConsumerWidget {
             },
             child: CustomScrollView(
               slivers: [
+                // ── Demo mode banner (hidden in real-hardware mode) ──────
+                const SliverToBoxAdapter(child: DemoBanner()),
+
                 // ── Header ──────────────────────────────────────────────
                 SliverToBoxAdapter(
                   child: Padding(
@@ -77,6 +81,8 @@ class DashboardScreen extends ConsumerWidget {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
+                                  const SizedBox(width: 8),
+                                  const SourceLabel(),
                                 ],
                               ),
                             ],
