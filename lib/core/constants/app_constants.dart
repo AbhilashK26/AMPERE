@@ -12,8 +12,12 @@ class AppConstants {
   static String get defaultDeviceId =>
       dotenv.env['DEFAULT_DEVICE_ID'] ?? 'home-01';
 
+  static String get demoWsUrl =>
+      dotenv.env['DEMO_WS_URL'] ?? 'ws://localhost:8765';
+
   static bool get isNodeMcuConfigured => nodeMcuIp.isNotEmpty;
   static bool get isHfConfigured => hfReconstructEndpoint.isNotEmpty;
   static bool get isTursoConfigured =>
       tursoUrl.isNotEmpty && tursoToken.isNotEmpty;
+  static bool get isDemoWsConfigured => demoWsUrl.isNotEmpty;
 }
